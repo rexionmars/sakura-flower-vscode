@@ -4,3 +4,4 @@ samples/**
 **/*.vsix
 ferramentas/**
 .gitignore
+imagens/*.svg

@@ -2,6 +2,10 @@
 
 Tema escuro para o VS Code, feito por fã e inspirado na Raven, de Stellar Blade. A base é cinza neutro, e os destaques são em rosa, laranja, coral, azul, ciano, verde-água e lilás. Não é um produto oficial e não tem ligação com a Shift Up nem com a Sony Interactive Entertainment.
 
+## Ícone
+
+Uma flor de sakura nas cores do tema, desenhada em `imagens/icone.svg`. O `imagens/icone.png` (256 px) é gerado a partir dele com `rsvg-convert -w 256 -h 256 imagens/icone.svg -o imagens/icone.png`.
+
 ## Paleta (0.7.1)
 
 | Cor | Hex | Onde aparece | Contraste com o fundo |
@@ -76,5 +80,5 @@ Depois de editar `themes/raven-sb-color-theme.json`, recarregue a janela de test
 
 ```sh
 npx @vscode/vsce package
-code --install-extension raven-sb-theme-0.7.1.vsix
+code --install-extension raven-sb-theme-0.7.2.vsix
 ```
