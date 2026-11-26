@@ -1,0 +1,4 @@
+.DS_Store
+.temp/
+*.vsix
+__pycache__/
