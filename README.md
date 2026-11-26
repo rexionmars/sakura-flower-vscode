@@ -2,16 +2,16 @@
 
 Tema escuro para o VS Code, feito por fã e inspirado na Raven, de Stellar Blade. A base é cinza neutro, e os destaques são em rosa, laranja, coral, azul, ciano, verde-água e lilás. Não é um produto oficial e não tem ligação com a Shift Up nem com a Sony Interactive Entertainment.
 
-## Paleta (0.6.1)
+## Paleta (0.7.0)
 
 | Cor | Hex | Onde aparece | Contraste com o fundo |
 |---|---|---|---|
 | Grafite | `#1F1F1E` | fundo do editor | — |
-| Preto das barras | `#171717` | barras laterais, abas, painel, barra de status | — |
+| Carvão | `#1B1B1A` | barras laterais, abas, painel, terminal, barra de status | — |
 | Rosa | `#FE6B93` | cursor, aba ativa, destaques da interface | — |
 | Vinho | `#9E164A` | item da barra de status, botão ao passar o mouse | — |
 | Framboesa | `#BC3468` | botões, contadores | — |
-| Ametista | `#8D70AC` | contadores da barra de atividades, mensagens de erro da interface | — |
+| Ametista | `#8D70AC` | contadores da barra de atividades, barra de status na depuração, mensagens de erro da interface | — |
 | Rosa-orquídea | `#E37FAF` | palavras-chave, tags, interpolação | 6,22:1 |
 | Azul-acinzentado | `#89B0D4` | funções e métodos | 7,25:1 |
 | Azul-lavanda | `#788ABD` | strings | 4,85:1 |
@@ -30,7 +30,21 @@ Tema escuro para o VS Code, feito por fã e inspirado na Raven, de Stellar Blade
 
 O contraste é medido contra o fundo do editor pela fórmula da WCAG 2. Fora o cinza-chumbo, todas as cores de texto do código passam do mínimo de 4,5:1 do nível AA. O cinza-chumbo fica abaixo de propósito, para os comentários ficarem em segundo plano. As seleções são em cinza neutro (`#383838` no editor, `#2A2A2A` nas listas). O código sem uso aparece com cerca de 31% de opacidade.
 
-As cores da 0.6.0 foram escolhidas no laboratório interativo, a partir da 0.5.0.
+As cores da 0.6.0 foram escolhidas no laboratório interativo, a partir da 0.5.0. O laboratório está em `ferramentas/laboratorio.html` e abre direto no navegador.
+
+### Interface (0.7.0)
+
+Na 0.7.0 a interface passou a seguir as regras do editor, para a leitura nos painéis (chat, barra lateral, notificações) cansar menos:
+
+| | 0.6.1 | 0.7.0 |
+|---|---|---|
+| Fundo dos painéis e barras | `#171717` | `#1B1B1A` |
+| Texto dos painéis | `#CCC8B9`, 10,70:1 | `#C4C3BC`, 9,75:1 |
+| Texto de itens ativos | `#D6D0C5` | `#CCCBC4`, o mesmo do código |
+| Trechos de código no meio do texto | `#F3D9A0` sobre `#2F2F2F` | `#D4B8A1` sobre `#2A2A29` |
+| Caixas flutuantes e menus | `#222222` | `#262625` |
+
+As cores de destaque que tinham ficado da 0.5.0 passaram para a paleta nova: informação em azul `#89B0D4`, avisos em damasco `#E9A366`, sucesso e lado atual dos conflitos em verde-água `#64BCAC`. O terminal ganhou cores próprias na mesma luminosidade do código (verde `#6FC884`, amarelo `#E2C06D`, azul `#89B0D4`, magenta `#E37FAF`, ciano `#7DCBE8`). As cores de diff (verde `#9CCB8A`, escarlate `#FC3C33`) não mudaram.
 
 ### Ajustes de conforto (0.2.0)
 
@@ -62,5 +76,5 @@ Depois de editar `themes/raven-sb-color-theme.json`, recarregue a janela de test
 
 ```sh
 npx @vscode/vsce package
-code --install-extension raven-sb-theme-0.6.1.vsix
+code --install-extension raven-sb-theme-0.7.0.vsix
 ```
