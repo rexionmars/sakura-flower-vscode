@@ -2,7 +2,7 @@
 
 Tema escuro para o VS Code, feito por fã e inspirado na Raven, de Stellar Blade. A base é cinza neutro, e os destaques são em rosa, laranja, coral, azul, ciano, verde-água e lilás. Não é um produto oficial e não tem ligação com a Shift Up nem com a Sony Interactive Entertainment.
 
-## Paleta (0.7.0)
+## Paleta (0.7.1)
 
 | Cor | Hex | Onde aparece | Contraste com o fundo |
 |---|---|---|---|
@@ -11,13 +11,13 @@ Tema escuro para o VS Code, feito por fã e inspirado na Raven, de Stellar Blade
 | Rosa | `#FE6B93` | cursor, aba ativa, destaques da interface | — |
 | Vinho | `#9E164A` | item da barra de status, botão ao passar o mouse | — |
 | Framboesa | `#BC3468` | botões, contadores | — |
-| Ametista | `#8D70AC` | contadores da barra de atividades, barra de status na depuração, mensagens de erro da interface | — |
+| Ametista | `#8D70AC` | links e arquivos modificados na interface, busca, contadores da barra de atividades, barra de status na depuração, mensagens de erro da interface | 4,14:1 nos painéis |
 | Rosa-orquídea | `#E37FAF` | palavras-chave, tags, interpolação | 6,22:1 |
 | Azul-acinzentado | `#89B0D4` | funções e métodos | 7,25:1 |
 | Azul-lavanda | `#788ABD` | strings | 4,85:1 |
 | Ciano | `#7DCBE8` | tipos e classes | 9,10:1 |
 | Coral | `#DC716E` | números, `true`/`false`, itens de `enum` | 5,21:1 |
-| Laranja | `#FF8426` | links, atributos de HTML | 6,74:1 |
+| Laranja | `#FF8426` | atributos de HTML, links no Markdown | 6,74:1 |
 | Damasco | `#E9A366` | parâmetros | 7,77:1 |
 | Verde-água | `#64BCAC` | `this`/`self` | 7,33:1 |
 | Malva | `#B07EB2` | propriedades | 5,09:1 |
@@ -76,5 +76,5 @@ Depois de editar `themes/raven-sb-color-theme.json`, recarregue a janela de test
 
 ```sh
 npx @vscode/vsce package
-code --install-extension raven-sb-theme-0.7.0.vsix
+code --install-extension raven-sb-theme-0.7.1.vsix
 ```

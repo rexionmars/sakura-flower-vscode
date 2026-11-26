@@ -2,7 +2,7 @@
   "name": "raven-sb-theme",
   "displayName": "Raven SB",
   "description": "Tema escuro neutro com destaques em rosa, laranja, coral, azul e ciano. Inspirado na Raven.",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "publisher": "fox",
   "engines": {
     "vscode": "^1.70.0"
