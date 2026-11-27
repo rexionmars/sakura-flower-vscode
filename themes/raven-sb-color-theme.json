@@ -386,7 +386,7 @@
   },
   "tokenColors": [
     {
-      "name": "Comentários",
+      "name": "Comments",
       "scope": [
         "comment",
         "punctuation.definition.comment",
@@ -398,7 +398,7 @@
       }
     },
     {
-      "name": "Palavras-chave de controle",
+      "name": "Control keywords",
       "scope": [
         "keyword",
         "keyword.control",
@@ -413,7 +413,7 @@
       }
     },
     {
-      "name": "Declarações e modificadores",
+      "name": "Declarations and modifiers",
       "scope": [
         "storage",
         "storage.type",
@@ -426,7 +426,7 @@
       }
     },
     {
-      "name": "Operadores",
+      "name": "Operators",
       "scope": [
         "keyword.operator",
         "punctuation.accessor",
@@ -437,7 +437,7 @@
       }
     },
     {
-      "name": "Pontuação",
+      "name": "Punctuation",
       "scope": [
         "punctuation",
         "meta.brace",
@@ -462,7 +462,7 @@
       }
     },
     {
-      "name": "Escapes e expressões regulares",
+      "name": "Escapes and regular expressions",
       "scope": [
         "constant.character.escape",
         "string.regexp",
@@ -474,7 +474,7 @@
       }
     },
     {
-      "name": "Interpolação em strings",
+      "name": "String interpolation",
       "scope": [
         "punctuation.definition.template-expression",
         "punctuation.section.embedded",
@@ -485,7 +485,7 @@
       }
     },
     {
-      "name": "Números e constantes",
+      "name": "Numbers and constants",
       "scope": [
         "constant.numeric",
         "constant.language",
@@ -498,7 +498,7 @@
       }
     },
     {
-      "name": "Variáveis",
+      "name": "Variables",
       "scope": [
         "variable",
         "variable.other",
@@ -509,7 +509,7 @@
       }
     },
     {
-      "name": "Parâmetros",
+      "name": "Parameters",
       "scope": [
         "variable.parameter",
         "meta.parameter",
@@ -532,7 +532,7 @@
       }
     },
     {
-      "name": "Propriedades",
+      "name": "Properties",
       "scope": [
         "variable.other.property",
         "variable.other.object.property",
@@ -546,7 +546,7 @@
       }
     },
     {
-      "name": "Funções",
+      "name": "Functions",
       "scope": [
         "entity.name.function",
         "meta.function-call entity.name.function",
@@ -559,7 +559,7 @@
       }
     },
     {
-      "name": "Tipos e classes",
+      "name": "Types and classes",
       "scope": [
         "entity.name.type",
         "entity.name.class",
@@ -577,7 +577,7 @@
       }
     },
     {
-      "name": "Namespaces e módulos",
+      "name": "Namespaces and modules",
       "scope": [
         "entity.name.namespace",
         "entity.name.module",
@@ -588,7 +588,7 @@
       }
     },
     {
-      "name": "Decoradores e anotações",
+      "name": "Decorators and annotations",
       "scope": [
         "meta.decorator",
         "entity.name.function.decorator",
@@ -600,7 +600,7 @@
       }
     },
     {
-      "name": "Tags HTML/XML",
+      "name": "HTML/XML tags",
       "scope": [
         "entity.name.tag",
         "punctuation.definition.tag"
@@ -610,7 +610,7 @@
       }
     },
     {
-      "name": "Atributos",
+      "name": "Attributes",
       "scope": [
         "entity.other.attribute-name"
       ],
@@ -619,7 +619,7 @@
       }
     },
     {
-      "name": "Seletores CSS",
+      "name": "CSS selectors",
       "scope": [
         "entity.other.attribute-name.class.css",
         "entity.other.attribute-name.id.css",
@@ -631,7 +631,7 @@
       }
     },
     {
-      "name": "Valores CSS",
+      "name": "CSS values",
       "scope": [
         "support.constant.property-value.css",
         "keyword.other.unit"
@@ -641,7 +641,7 @@
       }
     },
     {
-      "name": "Markdown: títulos",
+      "name": "Markdown: headings",
       "scope": [
         "markup.heading",
         "entity.name.section.markdown",
@@ -653,7 +653,7 @@
       }
     },
     {
-      "name": "Markdown: negrito",
+      "name": "Markdown: bold",
       "scope": [
         "markup.bold"
       ],
@@ -663,7 +663,7 @@
       }
     },
     {
-      "name": "Markdown: itálico",
+      "name": "Markdown: italic",
       "scope": [
         "markup.italic"
       ],
@@ -673,7 +673,7 @@
       }
     },
     {
-      "name": "Markdown: código",
+      "name": "Markdown: code",
       "scope": [
         "markup.inline.raw",
         "markup.fenced_code.block.markdown punctuation.definition"
@@ -693,7 +693,7 @@
       }
     },
     {
-      "name": "Markdown: citação",
+      "name": "Markdown: quotes",
       "scope": [
         "markup.quote"
       ],
@@ -702,7 +702,7 @@
       }
     },
     {
-      "name": "Markdown: listas",
+      "name": "Markdown: lists",
       "scope": [
         "punctuation.definition.list.begin.markdown"
       ],
@@ -711,7 +711,7 @@
       }
     },
     {
-      "name": "Diff: inserido",
+      "name": "Diff: inserted",
       "scope": [
         "markup.inserted"
       ],
@@ -720,7 +720,7 @@
       }
     },
     {
-      "name": "Diff: removido",
+      "name": "Diff: deleted",
       "scope": [
         "markup.deleted"
       ],
@@ -729,7 +729,7 @@
       }
     },
     {
-      "name": "Diff: alterado",
+      "name": "Diff: changed",
       "scope": [
         "markup.changed"
       ],
@@ -738,7 +738,7 @@
       }
     },
     {
-      "name": "Inválido",
+      "name": "Invalid",
       "scope": [
         "invalid",
         "invalid.illegal"
@@ -748,7 +748,7 @@
       }
     },
     {
-      "name": "Obsoleto",
+      "name": "Deprecated",
       "scope": [
         "invalid.deprecated"
       ],

@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Testar o tema",
+      "name": "Test the theme",
       "type": "extensionHost",
       "request": "launch",
       "args": [

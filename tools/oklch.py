@@ -1,3 +1,4 @@
+"""OKLCH conversion and WCAG 2 contrast helpers used to tune the theme colors."""
 import math
 def srgb2lin(c): return c/12.92 if c<=0.04045 else ((c+0.055)/1.055)**2.4
 def lin2srgb(c): c=max(0,min(1,c)); return 12.92*c if c<=0.0031308 else 1.055*c**(1/2.4)-0.055

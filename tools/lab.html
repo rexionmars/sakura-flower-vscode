@@ -1,10 +1,10 @@
-<title>Laboratório Raven SB</title>
+<title>Raven SB Lab</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Fira+Code:wght@400;500&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Code+Pro:ital,wght@0,400;0,500;1,400&display=swap">
 <style>
-/* Layout: editor ao vivo à esquerda, preso no topo ao rolar; painel de controles à direita; tudo empilha no celular. Visual único escuro, porque a página é o próprio tema. */
+/* Layout: live editor on the left, pinned to the top while scrolling; control panel on the right; everything stacks on phones. Dark only, because the page is the theme itself. */
 :root {
   color-scheme: dark;
   --page: #121212;
@@ -41,7 +41,7 @@ header p { margin: 4px 0 0; color: var(--dim); max-width: 70ch; line-height: 1.5
 .stage { display: grid; gap: 10px; min-width: 0; }
 .hint { margin: 0; color: var(--faint); font-size: 12.5px; line-height: 1.5; }
 
-/* Janela do editor */
+/* Editor window */
 .win { border: 1px solid var(--border2); border-radius: 10px; overflow: hidden; background: var(--e-bg, #1A1A1A); box-shadow: 0 20px 50px #00000099; min-width: 0; }
 .tabs { display: flex; background: #171717; border-bottom: 1px solid var(--border); overflow-x: auto; }
 .tab {
@@ -89,7 +89,7 @@ header p { margin: 4px 0 0; color: var(--dim); max-width: 70ch; line-height: 1.5
 .r-b1 { color: var(--c-b1); } .r-b2 { color: var(--c-b2); } .r-b3 { color: var(--c-b3); }
 .nobr .br { color: var(--c-p); }
 
-/* Painel */
+/* Panel */
 .panel { display: grid; gap: 14px; min-width: 0; }
 .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
 .card h2 { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--dim); }
@@ -144,7 +144,7 @@ ol.steps { margin: 0; padding-left: 1.2em; color: var(--dim); font-size: 12.5px;
 ol.steps b { color: var(--ink2); font-weight: 500; }
 kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(--border2); border-radius: 4px; padding: 0 4px; color: var(--ink2); }
 
-/* Conversor */
+/* Converter */
 .cv-list { display: grid; gap: 10px; }
 .cv-item { display: grid; gap: 8px; padding: 10px; border: 1px solid var(--border2); border-radius: 8px; background: #121212; min-width: 0; }
 .cv-top { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: center; }
@@ -184,59 +184,59 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
 <main class="wrap">
   <header>
     <div>
-      <h1>Laboratório Raven SB</h1>
-      <p>Mude as cores e veja o código mudar na hora. Quando gostar, copie o trecho do fim do painel para o settings.json e teste no VS Code de verdade, ou me mande a lista de mudanças para eu pôr no tema.</p>
+      <h1>Raven SB Lab</h1>
+      <p>Change the colors and watch the code update right away. When you like the result, copy the snippet at the bottom of the panel into settings.json to try it in VS Code, or copy the list of changes to apply them to the theme.</p>
     </div>
-    <span class="count" id="count" aria-live="polite">Igual à 0.5.0</span>
+    <span class="count" id="count" aria-live="polite">Same as 0.5.0</span>
   </header>
 
   <div class="layout">
-    <section class="stage" aria-label="Editor de teste">
+    <section class="stage" aria-label="Test editor">
       <div class="win" id="win">
-        <div class="tabs" role="tablist" aria-label="Arquivo de exemplo">
-          <button class="tab" role="tab" id="tab-ts" data-s="ts"><span class="ic" style="color:var(--c-fn)">TS</span>exemplo.ts</button>
-          <button class="tab" role="tab" id="tab-py" data-s="py"><span class="ic" style="color:var(--c-ty)">py</span>exemplo.py</button>
-          <button class="tab" role="tab" id="tab-html" data-s="html"><span class="ic" style="color:var(--c-at)">&lt;&gt;</span>pagina.html</button>
+        <div class="tabs" role="tablist" aria-label="Sample file">
+          <button class="tab" role="tab" id="tab-ts" data-s="ts"><span class="ic" style="color:var(--c-fn)">TS</span>example.ts</button>
+          <button class="tab" role="tab" id="tab-py" data-s="py"><span class="ic" style="color:var(--c-ty)">py</span>example.py</button>
+          <button class="tab" role="tab" id="tab-html" data-s="html"><span class="ic" style="color:var(--c-at)">&lt;&gt;</span>page.html</button>
         </div>
         <div class="inspector" id="insp" aria-live="polite"></div>
         <div class="ed-body"><div class="code" id="code"></div></div>
       </div>
-      <p class="hint">Clique numa palavra para editar a cor dela; a linha clicada vira a linha atual. Passe o mouse sobre uma cor no painel para ver onde ela aparece. As mudanças ficam salvas neste navegador.</p>
+      <p class="hint">Click a word to edit its color; the clicked line becomes the current line. Hover a color in the panel to see where it appears. Changes are saved in this browser.</p>
     </section>
 
-    <aside class="panel" aria-label="Controles">
+    <aside class="panel" aria-label="Controls">
       <section class="card">
-        <h2>Ajustes gerais</h2>
-        <p class="sub">Saturação e luminosidade valem para todas as cores do código e dos colchetes, em OKLCH, sem mudar o tom.</p>
-        <div class="ctl"><label for="g-sat">Saturação</label><input type="range" id="g-sat" min="50" max="150" step="1"><output id="o-sat" for="g-sat"></output></div>
-        <div class="ctl"><label for="g-dl">Luminosidade</label><input type="range" id="g-dl" min="-10" max="10" step="1"><output id="o-dl" for="g-dl"></output></div>
-        <div class="ctl"><label for="g-unused">Código não usado</label><input type="range" id="g-unused" min="25" max="100" step="1"><output id="o-unused" for="g-unused"></output></div>
-        <div class="ctl"><label for="g-font">Fonte</label>
+        <h2>Global adjustments</h2>
+        <p class="sub">Saturation and lightness apply to every code and bracket color, in OKLCH, without changing the hue.</p>
+        <div class="ctl"><label for="g-sat">Saturation</label><input type="range" id="g-sat" min="50" max="150" step="1"><output id="o-sat" for="g-sat"></output></div>
+        <div class="ctl"><label for="g-dl">Lightness</label><input type="range" id="g-dl" min="-10" max="10" step="1"><output id="o-dl" for="g-dl"></output></div>
+        <div class="ctl"><label for="g-unused">Unused code</label><input type="range" id="g-unused" min="25" max="100" step="1"><output id="o-unused" for="g-unused"></output></div>
+        <div class="ctl"><label for="g-font">Font</label>
           <select id="g-font">
-            <option value="Menlo">Menlo (padrão no Mac)</option>
+            <option value="Menlo">Menlo (Mac default)</option>
             <option value="JetBrains Mono">JetBrains Mono</option>
             <option value="Fira Code">Fira Code</option>
             <option value="IBM Plex Mono">IBM Plex Mono</option>
             <option value="Source Code Pro">Source Code Pro</option>
           </select><span></span></div>
-        <div class="ctl"><label for="g-fs">Tamanho</label><input type="range" id="g-fs" min="11" max="20" step="1"><output id="o-fs" for="g-fs"></output></div>
-        <div class="ctl"><label for="g-lh">Altura da linha</label><input type="range" id="g-lh" min="12" max="20" step="1"><output id="o-lh" for="g-lh"></output></div>
+        <div class="ctl"><label for="g-fs">Size</label><input type="range" id="g-fs" min="11" max="20" step="1"><output id="o-fs" for="g-fs"></output></div>
+        <div class="ctl"><label for="g-lh">Line height</label><input type="range" id="g-lh" min="12" max="20" step="1"><output id="o-lh" for="g-lh"></output></div>
         <div class="checks">
-          <label class="check"><input type="checkbox" id="g-ital"> Comentários em itálico</label>
-          <label class="check"><input type="checkbox" id="g-br"> Colchetes coloridos</label>
-          <label class="check"><input type="checkbox" id="g-line"> Destacar linha atual</label>
-          <label class="check"><input type="checkbox" id="g-sel"> Mostrar seleção</label>
+          <label class="check"><input type="checkbox" id="g-ital"> Italic comments</label>
+          <label class="check"><input type="checkbox" id="g-br"> Colored brackets</label>
+          <label class="check"><input type="checkbox" id="g-line"> Highlight current line</label>
+          <label class="check"><input type="checkbox" id="g-sel"> Show selection</label>
         </div>
         <div class="btns">
-          <button class="btn" id="p-050">Voltar à 0.5.0</button>
-          <button class="btn" id="p-040">Carregar a 0.4.0</button>
+          <button class="btn" id="p-050">Reset to 0.5.0</button>
+          <button class="btn" id="p-040">Load 0.4.0</button>
         </div>
       </section>
 
-      <section class="card"><h2>Código</h2><p class="sub">O número à direita é o contraste com o fundo do editor. Abaixo de 4,5:1 fica vermelho.</p><div class="rows" id="rows-code"></div></section>
-      <section class="card"><h2>Colchetes</h2><p class="sub">Uma cor por nível de aninhamento, repetindo a cada três.</p><div class="rows" id="rows-br"></div></section>
-      <section class="card"><h2>Editor</h2><p class="sub">Nos fundos, o contraste é o do texto comum sobre eles.</p>
-        <div class="bgs" id="bgs">Fundos testados:
+      <section class="card"><h2>Code</h2><p class="sub">The number on the right is the contrast with the editor background. Below 4.5:1 it turns red.</p><div class="rows" id="rows-code"></div></section>
+      <section class="card"><h2>Brackets</h2><p class="sub">One color per nesting level, repeating every three levels.</p><div class="rows" id="rows-br"></div></section>
+      <section class="card"><h2>Editor</h2><p class="sub">For backgrounds, the contrast shown is plain text on them.</p>
+        <div class="bgs" id="bgs">Tested backgrounds:
           <button class="btn" data-bg="#1A1A1A"><i style="background:#1A1A1A"></i>1A1A1A</button>
           <button class="btn" data-bg="#212322"><i style="background:#212322"></i>212322</button>
           <button class="btn" data-bg="#2D2C2F"><i style="background:#2D2C2F"></i>2D2C2F</button>
@@ -244,24 +244,24 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
         <div class="rows" id="rows-ui"></div></section>
 
       <section class="card">
-        <h2>Converter cor da Pantone</h2>
-        <p class="sub">Cole o bloco do Color Data inteiro (Library, Page, SRGB, LAB, HEX, CMYK) ou uma cor por linha. Separe uma cor da outra com uma linha em branco. Quando vierem vários formatos, uso o HEX e confiro os outros contra ele.</p>
-        <textarea id="cv-in" spellcheck="false" aria-label="Cores para converter"></textarea>
+        <h2>Convert a Pantone color</h2>
+        <p class="sub">Paste the whole Color Data block (Library, Page, SRGB, LAB, HEX, CMYK) or one color per line. Separate colors with a blank line. When several formats are given, HEX is used and the others are checked against it.</p>
+        <textarea id="cv-in" spellcheck="false" aria-label="Colors to convert"></textarea>
         <div class="cv-list" id="cv-list"></div>
       </section>
 
       <section class="card">
-        <h2>Levar para o VS Code</h2>
+        <h2>Bring it to VS Code</h2>
         <ol class="steps">
-          <li>No VS Code, <kbd>Cmd+Shift+P</kbd> e <b>Preferences: Open User Settings (JSON)</b>.</li>
-          <li>Cole o trecho dentro das chaves, separado do item anterior por vírgula.</li>
-          <li>Salve. As cores mudam só enquanto o tema Raven SB estiver ativo.</li>
-          <li>Para fixar no tema, copie a lista de mudanças e me mande.</li>
+          <li>In VS Code, press <kbd>Cmd+Shift+P</kbd> and run <b>Preferences: Open User Settings (JSON)</b>.</li>
+          <li>Paste the snippet inside the braces, separated from the previous entry by a comma.</li>
+          <li>Save. The colors only change while the Raven SB theme is active.</li>
+          <li>To make them part of the theme, copy the list of changes and apply it to the theme file.</li>
         </ol>
-        <textarea id="out" readonly aria-label="Trecho para o settings.json"></textarea>
+        <textarea id="out" readonly aria-label="Snippet for settings.json"></textarea>
         <div class="btns">
-          <button class="btn main" id="copy-settings">Copiar para o settings.json</button>
-          <button class="btn" id="copy-list">Copiar lista de mudanças</button>
+          <button class="btn main" id="copy-settings">Copy for settings.json</button>
+          <button class="btn" id="copy-list">Copy list of changes</button>
         </div>
         <div class="status" id="status" aria-live="polite"></div>
       </section>
@@ -270,103 +270,103 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
 </main>
 
 <script type="text/plain" id="src-ts">
-«com:// Arquivo de exemplo para ver o realce de sintaxe do tema.»
+«com:// Sample file for checking the theme's syntax highlighting.»
 «kw:import» { «fn:readFile» } «kw:from» «str:"node:fs/promises"»;
 
-«com:/** Um integrante do esquadrão. */»
-«kw:interface» «ty:Membro»<«ty:T» «kw:extends» «ty:string»> {
-  «pr:nome»: «ty:T»;
-  «pr:ativo»: «ty:boolean»;
-  «pr:nivel»: «ty:number»;
+«com:/** A squad member. */»
+«kw:interface» «ty:Member»<«ty:T» «kw:extends» «ty:string»> {
+  «pr:name»: «ty:T»;
+  «pr:active»: «ty:boolean»;
+  «pr:level»: «ty:number»;
 }
 
-«kw:const» «v:LIMITE» = «n:7»;
-«kw:const» «v:padrao» = «re:/^[A-Z]\w+\n?$/g»;
+«kw:const» «v:LIMIT» = «n:7»;
+«kw:const» «v:pattern» = «re:/^[A-Z]\w+\n?$/g»;
 
-«kw:enum» «ty:Forma» {
-  «n:Humana»,
+«kw:enum» «ty:Form» {
+  «n:Human»,
   «n:Naytiba»,
 }
 
-«dec:@registrar»
-«kw:class» «ty~:Esquadrao» {
-  «kw:private» «kw:readonly» «pr:membros»: «ty:Membro»<«ty:string»>[] = [];
+«dec:@register»
+«kw:class» «ty~:Squad» {
+  «kw:private» «kw:readonly» «pr:members»: «ty:Member»<«ty:string»>[] = [];
 
-  «kw:constructor»(«kw:public» «pa:nome»: «ty:string») {}
+  «kw:constructor»(«kw:public» «pa:name»: «ty:string») {}
 
-  «fn:adicionar»(«pa:membro»: «ty:Membro»<«ty:string»>): «ty:void» {
-    «kw:if» («th:this».«pr:membros».«pr:length» >= «v:LIMITE») {
-      «kw:throw» «kw:new» «ty:Error»(«str:`Esquadrão »«kw:${»«th:this».«pr:nome»«kw:}»«str: cheio: »«kw:${»«v:LIMITE»«kw:}»«str: membros`»);
+  «fn:add»(«pa:member»: «ty:Member»<«ty:string»>): «ty:void» {
+    «kw:if» («th:this».«pr:members».«pr:length» >= «v:LIMIT») {
+      «kw:throw» «kw:new» «ty:Error»(«str:`Squad »«kw:${»«th:this».«pr:name»«kw:}»«str: is full: »«kw:${»«v:LIMIT»«kw:}»«str: members`»);
     }
-    «th:this».«pr:membros».«fn:push»({ ...«pa:membro», «pr:ativo»: «n:true» });
+    «th:this».«pr:members».«fn:push»({ ...«pa:member», «pr:active»: «n:true» });
   }
 
-  «kw:async» «fn:carregar»(«pa:caminho»: «ty:string»): «ty:Promise»<«ty:number»> {
-    «kw:const» «v:texto» = «kw:await» «fn:readFile»(«pa:caminho», «str:"utf-8"»);
-    «kw:return» «v:texto».«fn:split»(«str:"»«re:\n»«str:"»).«fn:filter»((«pa:linha») «kw:=>» «v:padrao».«fn:test»(«pa:linha»)).«pr:length»;
+  «kw:async» «fn:load»(«pa:path»: «ty:string»): «ty:Promise»<«ty:number»> {
+    «kw:const» «v:text» = «kw:await» «fn:readFile»(«pa:path», «str:"utf-8"»);
+    «kw:return» «v:text».«fn:split»(«str:"»«re:\n»«str:"»).«fn:filter»((«pa:line») «kw:=>» «v:pattern».«fn:test»(«pa:line»)).«pr:length»;
   }
 }
 
-«kw:function» «fn:registrar»(«pa:alvo»: «ty:Function») {
-  «v:console».«fn:log»(«str:"registrado:"», «pa:alvo».«pr:name», «ty:Forma».«n:Naytiba», «n:null», «n:undefined», «n:0x1f», «n:3.14»);
+«kw:function» «fn:register»(«pa:target»: «ty:Function») {
+  «v:console».«fn:log»(«str:"registered:"», «pa:target».«pr:name», «ty:Form».«n:Naytiba», «n:null», «n:undefined», «n:0x1f», «n:3.14»);
 }
 </script>
 
 <script type="text/plain" id="src-py">
-«str:"""Arquivo de exemplo para ver o realce de sintaxe do tema."""»
+«str:"""Sample file for checking the theme's syntax highlighting."""»
 «kw:from» «ns:dataclasses» «kw:import» «fn:dataclass», «fn:field»
 «kw:import» «ns:re»
 
-«v:LIMITE» = «n:7»
-«v:PADRAO» = «ns:re».«fn:compile»(«kw:r»«str:"»«re:^[A-Z]\w+$»«str:"»)
+«v:LIMIT» = «n:7»
+«v:PATTERN» = «ns:re».«fn:compile»(«kw:r»«str:"»«re:^[A-Z]\w+$»«str:"»)
 
 
 «dec:@dataclass»
-«kw:class» «ty:Membro»:
-    «v:nome»: «ty:str»
-    «v:nivel»: «ty:int» = «n:1»
-    «v:ativo»: «ty:bool» = «n:True»
+«kw:class» «ty:Member»:
+    «v:name»: «ty:str»
+    «v:level»: «ty:int» = «n:1»
+    «v:active»: «ty:bool» = «n:True»
     «v:tags»: «ty:list»[«ty:str»] = «fn:field»(«pa:default_factory»=«ty:list»)
 
-    «kw:def» «fn:promover»(«th:self», «pa:passos»: «ty:int» = «n:1») -> «n:None»:
-        «com:# Sobe o nível, sem passar do limite.»
-        «th:self».«pr:nivel» = «fn:min»(«th:self».«pr:nivel» + «pa:passos», «v:LIMITE»)
+    «kw:def» «fn:promote»(«th:self», «pa:steps»: «ty:int» = «n:1») -> «n:None»:
+        «com:# Raise the level without going past the limit.»
+        «th:self».«pr:level» = «fn:min»(«th:self».«pr:level» + «pa:steps», «v:LIMIT»)
 
     «kw:def» «fn:__repr__»(«th:self») -> «ty:str»:
-        «kw:return» «kw:f»«str:"Membro(»«kw:{»«th:self».«pr:nome»«re:!r»«kw:}»«str:, nível »«kw:{»«th:self».«pr:nivel»«kw:}»«str:)"»
+        «kw:return» «kw:f»«str:"Member(»«kw:{»«th:self».«pr:name»«re:!r»«kw:}»«str:, level »«kw:{»«th:self».«pr:level»«kw:}»«str:)"»
 
 
-«kw:def» «fn:filtrar»(«pa:membros»: «ty:list»[«ty:Membro»]) -> «ty:list»[«ty:Membro»]:
-    «kw:return» [«v:m» «kw:for» «v:m» «kw:in» «pa:membros» «kw:if» «v:m».«pr:ativo» «kw:and» «v:PADRAO».«fn:match»(«v:m».«pr:nome») «kw:is not» «n:None»]
+«kw:def» «fn:keep_active»(«pa:members»: «ty:list»[«ty:Member»]) -> «ty:list»[«ty:Member»]:
+    «kw:return» [«v:m» «kw:for» «v:m» «kw:in» «pa:members» «kw:if» «v:m».«pr:active» «kw:and» «v:PATTERN».«fn:match»(«v:m».«pr:name») «kw:is not» «n:None»]
 
 
 «kw:if» «v:__name__» == «str:"__main__"»:
-    «v:equipe» = [«ty:Membro»(«str:"Raven"», «n:7»), «ty:Membro»(«str:"tachy"», «n:3», «pa:ativo»=«n:False»)]
-    «fn:print»(«fn:filtrar»(«v:equipe»), «fn:len»(«v:equipe»), «n:0.5», «n:None»)
+    «v:squad» = [«ty:Member»(«str:"Raven"», «n:7»), «ty:Member»(«str:"tachy"», «n:3», «pa:active»=«n:False»)]
+    «fn:print»(«fn:keep_active»(«v:squad»), «fn:len»(«v:squad»), «n:0.5», «n:None»)
 </script>
 
 <script type="text/plain" id="src-html">
-«com:<!-- Página do esquadrão -->»
-«kw:<section» «at:class»=«str:"esquadrao"» «at:id»=«str:"setimo"»«kw:>»
-  «kw:<h1» «at:data-forma»=«str:"naytiba"»«kw:>»Raven«kw:</h1>»
-  «kw:<a» «at:href»=«str:"https://exemplo.com/raven"» «at:target»=«str:"_blank"»«kw:>»Perfil«kw:</a>»
-  «kw:<p>»Sétimo esquadrão aéreo«kw:</p>»
+«com:<!-- Squad page -->»
+«kw:<section» «at:class»=«str:"squad"» «at:id»=«str:"seventh"»«kw:>»
+  «kw:<h1» «at:data-form»=«str:"naytiba"»«kw:>»Raven«kw:</h1>»
+  «kw:<a» «at:href»=«str:"https://example.com/raven"» «at:target»=«str:"_blank"»«kw:>»Profile«kw:</a>»
+  «kw:<p>»Seventh Airborne Squad«kw:</p>»
 «kw:</section>»
 
 «kw:<style>»
-  «ty:.esquadrao» {
+  «ty:.squad» {
     «pr:color»: «n:#fe6b93»;
     «pr:margin»: «n:2rem» «n:auto»;
     «pr:font-family»: «str:"JetBrains Mono"», «n:monospace»;
   }
-  «ty:#setimo:hover» { «pr:opacity»: «n:0.8»; }
+  «ty:#seventh:hover» { «pr:opacity»: «n:0.8»; }
 «kw:</style>»
 </script>
 
 <script>
 (() => {
   const $ = (s) => document.querySelector(s);
-  const KEY = "raven-sb-laboratorio-v1";
+  const KEY = "raven-sb-lab-v1";
 
   const DEF = {
     kw: "#FE6B93", fn: "#53DE73", str: "#D09DFE", re: "#E3C2FE", n: "#FE7460", ty: "#F0C04E", pr: "#DF90AA",
@@ -381,49 +381,49 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
   const GDEF = { sat: 100, dl: 0, unused: 53, font: "Menlo", fs: 14, lh: 15, italic: true, br: true, line: true, sel: false };
 
   const ROLES = [
-    { id: "kw", g: "code", name: "Palavras-chave", where: "if, const, class, import, tags HTML", sem: ["keyword"],
+    { id: "kw", g: "code", name: "Keywords", where: "if, const, class, import, HTML tags", sem: ["keyword"],
       tm: ["keyword", "keyword.control", "keyword.operator.new", "keyword.operator.expression", "storage", "storage.type", "storage.modifier", "keyword.declaration", "keyword.function", "entity.name.tag", "punctuation.definition.tag", "punctuation.definition.template-expression", "punctuation.section.embedded"] },
-    { id: "fn", g: "code", name: "Funções e métodos", where: "readFile, push, print", sem: ["function", "method"],
+    { id: "fn", g: "code", name: "Functions and methods", where: "readFile, push, print", sem: ["function", "method"],
       tm: ["entity.name.function", "support.function", "variable.function", "meta.function-call entity.name.function", "meta.method-call entity.name.function"] },
-    { id: "str", g: "code", name: "Strings", where: "\"utf-8\", docstrings, valores HTML", sem: ["string"],
+    { id: "str", g: "code", name: "Strings", where: "\"utf-8\", docstrings, HTML values", sem: ["string"],
       tm: ["string", "string.quoted", "string.template", "punctuation.definition.string", "markup.inline.raw"] },
-    { id: "re", g: "code", name: "Regex e escapes", where: "/^[A-Z]/, \\n, !r", sem: ["regexp"],
+    { id: "re", g: "code", name: "Regex and escapes", where: "/^[A-Z]/, \\n, !r", sem: ["regexp"],
       tm: ["constant.character.escape", "string.regexp", "constant.other.character-class.regexp", "keyword.operator.quantifier.regexp"] },
-    { id: "n", g: "code", name: "Números e constantes", where: "7, true, None, itens de enum", sem: ["number", "enumMember"],
+    { id: "n", g: "code", name: "Numbers and constants", where: "7, true, None, enum members", sem: ["number", "enumMember"],
       tm: ["constant.numeric", "constant.language", "constant.language.boolean", "constant.other", "support.constant", "support.constant.property-value.css", "keyword.other.unit"] },
-    { id: "ty", g: "code", name: "Tipos e classes", where: "string, Membro, seletores CSS", sem: ["class", "interface", "enum", "struct", "type", "typeParameter"],
+    { id: "ty", g: "code", name: "Types and classes", where: "string, Member, CSS selectors", sem: ["class", "interface", "enum", "struct", "type", "typeParameter"],
       tm: ["entity.name.type", "entity.name.class", "entity.name.struct", "entity.name.enum", "entity.name.interface", "entity.other.inherited-class", "support.type", "support.class", "storage.type.primitive", "storage.type.built-in", "entity.other.attribute-name.class.css", "entity.other.attribute-name.id.css", "entity.other.attribute-name.pseudo-class.css"] },
-    { id: "pr", g: "code", name: "Propriedades", where: "nome, length, propriedades CSS", sem: ["property", "property.readonly"],
+    { id: "pr", g: "code", name: "Properties", where: "name, length, CSS properties", sem: ["property", "property.readonly"],
       tm: ["variable.other.property", "variable.other.object.property", "support.variable.property", "meta.object-literal.key", "support.type.property-name", "entity.name.tag.yaml"] },
-    { id: "v", g: "code", name: "Texto e variáveis", where: "LIMITE, texto, texto comum", sem: ["variable", "variable.readonly"],
+    { id: "v", g: "code", name: "Text and variables", where: "LIMIT, text, plain text", sem: ["variable", "variable.readonly"],
       tm: ["variable", "variable.other", "meta.definition.variable"], wb: ["editor.foreground"] },
-    { id: "pa", g: "code", name: "Parâmetros", where: "caminho, membro, passos", sem: ["parameter"],
+    { id: "pa", g: "code", name: "Parameters", where: "path, member, steps", sem: ["parameter"],
       tm: ["variable.parameter", "meta.parameter"] },
-    { id: "th", g: "code", name: "this e self", where: "this, self", sem: ["selfParameter"],
+    { id: "th", g: "code", name: "this and self", where: "this, self", sem: ["selfParameter"],
       tm: ["variable.language", "variable.language.this", "variable.language.self", "variable.parameter.function.language.special.self.python"] },
-    { id: "dec", g: "code", name: "Decoradores", where: "@registrar, @dataclass", sem: ["decorator"],
+    { id: "dec", g: "code", name: "Decorators", where: "@register, @dataclass", sem: ["decorator"],
       tm: ["meta.decorator", "entity.name.function.decorator", "punctuation.decorator", "storage.type.annotation"] },
-    { id: "at", g: "code", name: "Atributos e links", where: "class=, href=", wb: ["textLink.foreground"],
+    { id: "at", g: "code", name: "Attributes and links", where: "class=, href=", wb: ["textLink.foreground"],
       tm: ["entity.other.attribute-name", "markup.underline.link", "string.other.link"] },
-    { id: "ns", g: "code", name: "Módulos", where: "re, dataclasses", sem: ["namespace"],
+    { id: "ns", g: "code", name: "Modules", where: "re, dataclasses", sem: ["namespace"],
       tm: ["entity.name.namespace", "entity.name.module", "entity.name.type.module"] },
-    { id: "op", g: "code", name: "Operadores", where: "= . => :", tm: ["keyword.operator", "punctuation.accessor", "punctuation.separator.key-value"] },
-    { id: "p", g: "code", name: "Pontuação", where: "; ,", tm: ["punctuation", "meta.brace", "punctuation.terminator"] },
-    { id: "com", g: "code", name: "Comentários", where: "// e #", sem: ["comment"],
+    { id: "op", g: "code", name: "Operators", where: "= . => :", tm: ["keyword.operator", "punctuation.accessor", "punctuation.separator.key-value"] },
+    { id: "p", g: "code", name: "Punctuation", where: "; ,", tm: ["punctuation", "meta.brace", "punctuation.terminator"] },
+    { id: "com", g: "code", name: "Comments", where: "// and #", sem: ["comment"],
       tm: ["comment", "punctuation.definition.comment", "string.comment"] },
-    { id: "b1", g: "br", name: "Nível 1", where: "( { [ de fora", wb: ["editorBracketHighlight.foreground1", "editorBracketHighlight.foreground4"] },
-    { id: "b2", g: "br", name: "Nível 2", where: "um nível para dentro", wb: ["editorBracketHighlight.foreground2", "editorBracketHighlight.foreground5"] },
-    { id: "b3", g: "br", name: "Nível 3", where: "dois níveis para dentro", wb: ["editorBracketHighlight.foreground3", "editorBracketHighlight.foreground6"] },
-    { id: "bg", g: "ui", name: "Fundo do editor", where: "editor.background", wb: ["editor.background", "editorGutter.background", "tab.activeBackground", "tab.activeBorder", "editorStickyScroll.background"] },
-    { id: "line", g: "ui", name: "Linha atual", where: "fundo da linha do cursor", wb: ["editor.lineHighlightBackground"] },
-    { id: "sel", g: "ui", name: "Seleção", where: "texto selecionado", wb: ["editor.selectionBackground", "terminal.selectionBackground"] },
-    { id: "gut", g: "ui", name: "Números de linha", where: "coluna da esquerda", wb: ["editorLineNumber.foreground"] },
-    { id: "guton", g: "ui", name: "Número da linha atual", where: "coluna da esquerda", wb: ["editorLineNumber.activeForeground"] },
-    { id: "cur", g: "ui", name: "Cursor", where: "barra que pisca", wb: ["editorCursor.foreground", "terminalCursor.foreground"] },
+    { id: "b1", g: "br", name: "Level 1", where: "outermost ( { [", wb: ["editorBracketHighlight.foreground1", "editorBracketHighlight.foreground4"] },
+    { id: "b2", g: "br", name: "Level 2", where: "one level in", wb: ["editorBracketHighlight.foreground2", "editorBracketHighlight.foreground5"] },
+    { id: "b3", g: "br", name: "Level 3", where: "two levels in", wb: ["editorBracketHighlight.foreground3", "editorBracketHighlight.foreground6"] },
+    { id: "bg", g: "ui", name: "Editor background", where: "editor.background", wb: ["editor.background", "editorGutter.background", "tab.activeBackground", "tab.activeBorder", "editorStickyScroll.background"] },
+    { id: "line", g: "ui", name: "Current line", where: "background of the cursor line", wb: ["editor.lineHighlightBackground"] },
+    { id: "sel", g: "ui", name: "Selection", where: "selected text", wb: ["editor.selectionBackground", "terminal.selectionBackground"] },
+    { id: "gut", g: "ui", name: "Line numbers", where: "left column", wb: ["editorLineNumber.foreground"] },
+    { id: "guton", g: "ui", name: "Current line number", where: "left column", wb: ["editorLineNumber.activeForeground"] },
+    { id: "cur", g: "ui", name: "Cursor", where: "blinking bar", wb: ["editorCursor.foreground", "terminalCursor.foreground"] },
   ];
   const BY = Object.fromEntries(ROLES.map((r) => [r.id, r]));
 
-  /* ---------- Cor: OKLCH e contraste WCAG ---------- */
+  /* ---------- Color: OKLCH and WCAG contrast ---------- */
   const toLin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
   const toSrgb = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
   const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
@@ -458,11 +458,11 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
   }
   const lum = (hex) => { const [r, g, b] = hexRgb(hex).map(toLin); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
   const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
-  const fmt = (n, d = 2) => n.toFixed(d).replace(".", ",");
+  const fmt = (n, d = 2) => n.toFixed(d);
   const isHex = (s) => /^#[0-9A-Fa-f]{6}$/.test(s);
 
-  /* ---------- Estado ---------- */
-  const CV_EXAMPLE = "Exemplo: PANTONE® Black 6 CP\nLibrary: PANTONE® Color Bridge Coated\nPage: 307 C\nSRGB: 22, 31, 40\nLAB: 11.31, -1.99, -7.52\nHEX: 161F28\n\nExemplo: Rose Électrique  RVB 255 55 94  CMJN C0 M91 J50 N0  HEX #FF375E\nExemplo: Prune Impériale  LAB 17.70, 32.85, -13.74";
+  /* ---------- State ---------- */
+  const CV_EXAMPLE = "Example: PANTONE® Black 6 CP\nLibrary: PANTONE® Color Bridge Coated\nPage: 307 C\nSRGB: 22, 31, 40\nLAB: 11.31, -1.99, -7.52\nHEX: 161F28\n\nExample: Rose Électrique  RVB 255 55 94  CMJN C0 M91 J50 N0  HEX #FF375E\nExample: Prune Impériale  LAB 17.70, 32.85, -13.74";
   let S = { colors: Object.assign({}, DEF), g: Object.assign({}, GDEF), sample: "ts", cur: { ts: 33, py: 17, html: 4 }, pick: null, cv: CV_EXAMPLE, cvRole: {} };
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || "null");
@@ -474,7 +474,7 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
       if (typeof saved.cv === "string") S.cv = saved.cv;
       if (saved.cvRole) S.cvRole = saved.cvRole;
     }
-  } catch (e) { /* sem armazenamento: começa da 0.5.0 */ }
+  } catch (e) { /* no storage: start from 0.5.0 */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ colors: S.colors, g: S.g, sample: S.sample, cur: S.cur, cv: S.cv, cvRole: S.cvRole })); } catch (e) {} };
 
   const globalsOn = () => S.g.sat !== 100 || S.g.dl !== 0;
@@ -489,7 +489,7 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
     return contrast(eff(id), eff("bg"));
   }
 
-  /* ---------- Código de exemplo ---------- */
+  /* ---------- Sample code ---------- */
   function parse(src) {
     const lines = src.replace(/^\n+/, "").replace(/\s+$/, "").split("\n");
     let depth = 0;
@@ -541,13 +541,13 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
   }
   const roleOf = (el) => (el.classList.contains("br") && !S.g.br ? "p" : el.dataset.r);
 
-  /* ---------- Painel ---------- */
+  /* ---------- Panel ---------- */
   function rowHTML(r, prefix) {
-    return `<input type="color" id="${prefix}c-${r.id}" aria-label="Cor de ${r.name}">
+    return `<input type="color" id="${prefix}c-${r.id}" aria-label="${r.name} color">
       <div class="rl"><span class="rn">${r.name}</span><span class="rw">${esc(r.where || "")}</span><span class="eff" id="${prefix}e-${r.id}"></span></div>
-      <input class="hex" id="${prefix}h-${r.id}" spellcheck="false" autocomplete="off" aria-label="Código hex de ${r.name}">
+      <input class="hex" id="${prefix}h-${r.id}" spellcheck="false" autocomplete="off" aria-label="${r.name} hex code">
       <span class="pill" id="${prefix}k-${r.id}"></span>
-      <button class="undo" id="${prefix}u-${r.id}" title="Voltar à cor da 0.5.0" aria-label="Voltar ${r.name} à cor da 0.5.0">↺</button>`;
+      <button class="undo" id="${prefix}u-${r.id}" title="Reset to the 0.5.0 color" aria-label="Reset ${r.name} to the 0.5.0 color">↺</button>`;
   }
   for (const g of ["code", "br", "ui"]) {
     const box = $("#rows-" + g);
@@ -564,7 +564,7 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
   function wire(id, prefix) {
     const c = document.getElementById(prefix + "c-" + id), h = document.getElementById(prefix + "h-" + id), u = document.getElementById(prefix + "u-" + id);
     c.addEventListener("input", () => { S.colors[id] = c.value.toUpperCase(); update(); });
-    h.title = "Aceita HEX, SRGB (r, g, b) ou LAB (escreva LAB antes). Enter aplica.";
+    h.title = "Accepts HEX, SRGB (r, g, b) or LAB (prefix it with LAB). Press Enter to apply.";
     h.addEventListener("input", () => {
       let v = h.value.trim(); if (v && v[0] !== "#") v = "#" + v;
       h.classList.remove("bad");
@@ -590,15 +590,15 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
 
   function inspector() {
     const box = $("#insp");
-    if (!S.pick) { box.innerHTML = '<span class="empty">Clique numa palavra do código para editar a cor dela aqui.</span>'; return; }
+    if (!S.pick) { box.innerHTML = '<span class="empty">Click a word in the code to edit its color here.</span>'; return; }
     const r = BY[S.pick];
     if (box.dataset.id !== r.id) {
       box.dataset.id = r.id;
-      box.innerHTML = `<input type="color" id="ic-${r.id}" aria-label="Cor de ${r.name}">
+      box.innerHTML = `<input type="color" id="ic-${r.id}" aria-label="${r.name} color">
         <span class="nm">${r.name}</span><span class="wh">${esc(r.where || "")}</span>
-        <input class="hex" style="width:9ch" id="ih-${r.id}" spellcheck="false" autocomplete="off" aria-label="Código hex de ${r.name}">
+        <input class="hex" style="width:9ch" id="ih-${r.id}" spellcheck="false" autocomplete="off" aria-label="${r.name} hex code">
         <span class="pill" id="ik-${r.id}"></span>
-        <button class="undo" id="iu-${r.id}" title="Voltar à cor da 0.5.0" aria-label="Voltar ${r.name} à cor da 0.5.0">↺</button>`;
+        <button class="undo" id="iu-${r.id}" title="Reset to the 0.5.0 color" aria-label="Reset ${r.name} to the 0.5.0 color">↺</button>`;
       wire(r.id, "i");
     }
   }
@@ -612,13 +612,13 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
     k.textContent = fmt(cr) + ":1";
     const needs = !["gut", "guton", "line", "sel", "bg", "cur"].includes(id) || id === "bg";
     k.className = "pill" + (cr < 4.5 && needs ? " low" : "") + (["cur"].includes(id) ? " none" : "");
-    k.title = id === "bg" || id === "line" || id === "sel" ? "Contraste do texto comum sobre este fundo" : "Contraste com o fundo do editor";
+    k.title = id === "bg" || id === "line" || id === "sel" ? "Contrast of plain text on this background" : "Contrast with the editor background";
     u.hidden = S.colors[id] === DEF[id];
     const e = document.getElementById(prefix + "e-" + id);
-    if (e) e.textContent = BY[id].g !== "ui" && globalsOn() && eff(id) !== S.colors[id] ? "com os ajustes: " + eff(id) : "";
+    if (e) e.textContent = BY[id].g !== "ui" && globalsOn() && eff(id) !== S.colors[id] ? "with adjustments: " + eff(id) : "";
   }
 
-  /* ---------- Exportação ---------- */
+  /* ---------- Export ---------- */
   function changes() {
     const list = [];
     for (const r of ROLES) { const e = eff(r.id); if (e !== DEF[r.id]) list.push({ r, from: DEF[r.id], to: e }); }
@@ -646,23 +646,23 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
     if (S.g.lh !== GDEF.lh) o["editor.lineHeight"] = S.g.lh / 10;
     if (S.g.br !== GDEF.br) o["editor.bracketPairColorization.enabled"] = S.g.br;
     if (!S.g.line) o["editor.renderLineHighlight"] = "none";
-    if (!Object.keys(o).length) return "// Nada mudou em relação à 0.5.0.";
+    if (!Object.keys(o).length) return "// Nothing changed from 0.5.0.";
     const lines = JSON.stringify(o, null, 2).split("\n").slice(1, -1).map((l) => l.slice(2));
     return lines.join("\n");
   }
   function listText() {
-    const ch = changes(), out = ["Raven SB: mudanças em relação à 0.5.0"];
-    if (globalsOn()) out.push(`Ajustes gerais: saturação ${S.g.sat}%, luminosidade ${S.g.dl > 0 ? "+" : ""}${fmt(S.g.dl / 100)}`);
-    for (const { r, from, to } of ch) out.push(`${r.name}: ${from} → ${to} (contraste ${fmt(contrastFor(r.id))}:1)`);
-    if (S.g.italic !== GDEF.italic) out.push(`Comentários em itálico: ${S.g.italic ? "sim" : "não"}`);
-    if (S.g.br !== GDEF.br) out.push(`Colchetes coloridos: ${S.g.br ? "sim" : "não"}`);
-    if (S.g.unused !== GDEF.unused) out.push(`Opacidade do código não usado: ${S.g.unused}%`);
-    if (S.g.font !== GDEF.font || S.g.fs !== GDEF.fs || S.g.lh !== GDEF.lh) out.push(`Fonte: ${S.g.font}, ${S.g.fs}px, altura da linha ${fmt(S.g.lh / 10, 1)}`);
-    if (out.length === 1) out.push("Nenhuma.");
+    const ch = changes(), out = ["Raven SB: changes from 0.5.0"];
+    if (globalsOn()) out.push(`Global adjustments: saturation ${S.g.sat}%, lightness ${S.g.dl > 0 ? "+" : ""}${fmt(S.g.dl / 100)}`);
+    for (const { r, from, to } of ch) out.push(`${r.name}: ${from} → ${to} (contrast ${fmt(contrastFor(r.id))}:1)`);
+    if (S.g.italic !== GDEF.italic) out.push(`Italic comments: ${S.g.italic ? "yes" : "no"}`);
+    if (S.g.br !== GDEF.br) out.push(`Colored brackets: ${S.g.br ? "yes" : "no"}`);
+    if (S.g.unused !== GDEF.unused) out.push(`Unused code opacity: ${S.g.unused}%`);
+    if (S.g.font !== GDEF.font || S.g.fs !== GDEF.fs || S.g.lh !== GDEF.lh) out.push(`Font: ${S.g.font}, ${S.g.fs}px, line height ${fmt(S.g.lh / 10, 1)}`);
+    if (out.length === 1) out.push("None.");
     return out.join("\n");
   }
 
-  /* ---------- Atualização ---------- */
+  /* ---------- Update ---------- */
   const G = {
     sat: $("#g-sat"), dl: $("#g-dl"), unused: $("#g-unused"), font: $("#g-font"), fs: $("#g-fs"), lh: $("#g-lh"),
     italic: $("#g-ital"), br: $("#g-br"), line: $("#g-line"), sel: $("#g-sel"),
@@ -700,14 +700,14 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
     if (S.pick) fillControls(S.pick, "i");
 
     const n = changes().length;
-    $("#count").innerHTML = n ? `<b>${n}</b> ${n === 1 ? "cor diferente" : "cores diferentes"} da 0.5.0` : "Igual à 0.5.0";
+    $("#count").innerHTML = n ? `<b>${n}</b> ${n === 1 ? "color differs" : "colors differ"} from 0.5.0` : "Same as 0.5.0";
     $("#out").value = settingsText();
     document.querySelectorAll("#bgs [data-bg]").forEach((b) => b.classList.toggle("on", b.dataset.bg === S.colors.bg));
     renderConverter();
     save();
   }
 
-  /* ---------- Conversor ---------- */
+  /* ---------- Converter ---------- */
   const BGS = ["#1A1A1A", "#212322", "#2D2C2F"];
   function labToLin(L, a, b) {
     const k = 903.2963, e = 0.008856;
@@ -762,15 +762,15 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
     if (g.cmyk) fmts.push("CMYK " + g.cmyk.join(", "));
     const cmp = (label, other) => {
       const d = chanDiff(hex, other);
-      checks.push(d <= 2 ? `${label} confere com o ${from} (diferença de até ${d} em 255).` : `${label} dá ${other}, diferente do ${from} em até ${d} de 255.`);
+      checks.push(d <= 2 ? `${label} matches the ${from} (difference of up to ${d} out of 255).` : `${label} gives ${other}, which differs from the ${from} by up to ${d} out of 255.`);
     };
     if (g.rgb && from !== "SRGB") cmp("SRGB", rgbHex(g.rgb.map((v) => v / 255)));
     if (g.lab && from !== "LAB") cmp("LAB", labHex(g.lab).hex);
-    if (out) notes.push("O LAB fica fora do que a tela consegue mostrar. Usei a cor mais próxima, com menos saturação.");
+    if (out) notes.push("The LAB value is outside what a screen can show. The closest color, with less saturation, is used.");
     if (g.cmyk) notes.push(from === "CMYK"
-      ? "Convertido do CMYK de forma aproximada. CMYK é para tinta e muda com o papel; prefira o HEX ou o SRGB."
-      : `O CMYK é para impressão. Convertido direto daria ${cmykHex(g.cmyk)}, por isso não uso ele para a tela.`);
-    const meta = [g.library, g.page && "página " + g.page].filter(Boolean).join(" · ");
+      ? "Approximate conversion from CMYK. CMYK is meant for ink and changes with the paper; prefer HEX or SRGB."
+      : `CMYK is meant for print. A direct conversion would give ${cmykHex(g.cmyk)}, so it is not used for the screen.`);
+    const meta = [g.library, g.page && "page " + g.page].filter(Boolean).join(" · ");
     return { hex, from, name: g.names.join(" "), fmts, checks, notes, meta };
   }
   function parseColors(text) {
@@ -797,14 +797,14 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
     for (let i = 0; i < 100 && L < 0.99; i++) { L += 0.01; const x = fromOklch(L, C, h); if (contrast(x, bg) >= 4.6) return x; }
     return fromOklch(0.99, C, h);
   }
-  const roleOptions = (sel) => [["code", "Código"], ["br", "Colchetes"], ["ui", "Editor"]]
+  const roleOptions = (sel) => [["code", "Code"], ["br", "Brackets"], ["ui", "Editor"]]
     .map(([g, label]) => `<optgroup label="${label}">` + ROLES.filter((r) => r.g === g).map((r) => `<option value="${r.id}"${r.id === sel ? " selected" : ""}>${r.name}</option>`).join("") + "</optgroup>").join("");
   let CV = [];
   function renderConverter() {
     const box = $("#cv-list"), bg = eff("bg");
     const seen = new Set();
     CV = parseColors(S.cv).filter((c) => !seen.has(c.hex) && seen.add(c.hex));
-    if (!CV.length) { box.innerHTML = '<p class="cv-empty">Cole uma cor acima. Exemplos: F0EEE9, SRGB 240, 238, 233, LAB 94.14, 0.42, 2.51 ou o bloco inteiro do Color Data.</p>'; return; }
+    if (!CV.length) { box.innerHTML = '<p class="cv-empty">Paste a color above. Examples: F0EEE9, SRGB 240, 238, 233, LAB 94.14, 0.42, 2.51 or the whole Color Data block.</p>'; return; }
     box.innerHTML = CV.map((c, i) => {
       const adj = forText(c.hex, bg), role = S.cvRole[c.hex] || "kw";
       const crs = BGS.concat(BGS.includes(bg) ? [] : [bg]).map((b) => {
@@ -812,18 +812,18 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
         return `<span class="${b === bg ? "now" : ""}${v < 4.5 ? " low" : ""}">${b.slice(1)} ${fmt(v, 1)}:1</span>`;
       }).join("");
       const notes = c.notes.slice();
-      if (adj !== c.hex) notes.push(`Como texto, fica abaixo de 4,5:1 neste fundo. A versão mais clara ${adj} tem ${fmt(contrast(adj, bg))}:1, com o mesmo tom.`);
+      if (adj !== c.hex) notes.push(`As text, it is below 4.5:1 on this background. The lighter version ${adj} has ${fmt(contrast(adj, bg))}:1, with the same hue.`);
       return `<div class="cv-item">
         <div class="cv-top"><span class="cv-sw" style="background:${c.hex}"></span>
-          <div class="rl"><span class="rn">${esc(c.name || "Cor " + (i + 1))}</span>${c.meta ? `<span class="rw">${esc(c.meta)}</span>` : ""}</div></div>
-        <div class="cv-fmts">${c.fmts.map((f) => `<span>${esc(f)}</span>`).join("")}<span class="use">usada: ${c.hex}${c.fmts.length > 1 ? ` (do ${c.from})` : ""}</span></div>
+          <div class="rl"><span class="rn">${esc(c.name || "Color " + (i + 1))}</span>${c.meta ? `<span class="rw">${esc(c.meta)}</span>` : ""}</div></div>
+        <div class="cv-fmts">${c.fmts.map((f) => `<span>${esc(f)}</span>`).join("")}<span class="use">used: ${c.hex}${c.fmts.length > 1 ? ` (from ${c.from})` : ""}</span></div>
         ${c.checks.map((n) => `<p class="cv-check">${n}</p>`).join("")}
-        <div class="cv-sample" style="background:${bg}"><span style="color:${c.hex}">registrar(alvo)</span>${adj !== c.hex ? `<small>mais clara:</small><span style="color:${adj}">registrar(alvo)</span>` : ""}</div>
-        <div class="cv-cr" title="Contraste como texto sobre cada fundo; o atual está em destaque">${crs}</div>
+        <div class="cv-sample" style="background:${bg}"><span style="color:${c.hex}">register(target)</span>${adj !== c.hex ? `<small>lighter:</small><span style="color:${adj}">register(target)</span>` : ""}</div>
+        <div class="cv-cr" title="Contrast as text on each background; the current one is highlighted">${crs}</div>
         ${notes.map((n) => `<p class="cv-note">${n}</p>`).join("")}
-        <div class="cv-use"><select data-hex="${c.hex}" aria-label="Papel para ${esc(c.name || c.hex)}">${roleOptions(role)}</select>
-          <button class="btn" data-act="orig" data-i="${i}">Usar ${c.hex}</button>
-          ${adj !== c.hex ? `<button class="btn" data-act="adj" data-i="${i}">Usar ${adj}</button>` : ""}</div>
+        <div class="cv-use"><select data-hex="${c.hex}" aria-label="Role for ${esc(c.name || c.hex)}">${roleOptions(role)}</select>
+          <button class="btn" data-act="orig" data-i="${i}">Use ${c.hex}</button>
+          ${adj !== c.hex ? `<button class="btn" data-act="adj" data-i="${i}">Use ${adj}</button>` : ""}</div>
       </div>`;
     }).join("");
   }
@@ -836,7 +836,7 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
     const c = CV[+b.dataset.i], role = S.cvRole[c.hex] || "kw";
     S.colors[role] = b.dataset.act === "adj" ? forText(c.hex, eff("bg")) : c.hex;
     S.pick = role; render(); update();
-    const st = $("#status"); st.textContent = `${S.colors[role]} aplicado em ${BY[role].name}.`; setTimeout(() => (st.textContent = ""), 3000);
+    const st = $("#status"); st.textContent = `${S.colors[role]} applied to ${BY[role].name}.`; setTimeout(() => (st.textContent = ""), 3000);
     $("#count").scrollIntoView({ block: "nearest", behavior: "smooth" });
   });
   $("#bgs").addEventListener("click", (e) => {
@@ -847,7 +847,7 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
     update();
   });
 
-  /* ---------- Eventos ---------- */
+  /* ---------- Events ---------- */
   code.addEventListener("click", (e) => {
     const ln = e.target.closest(".ln");
     const t = e.target.closest(".t");
@@ -871,13 +871,13 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
   function copy(text, label) {
     const status = $("#status"), out = $("#out");
     const done = () => { status.textContent = label; setTimeout(() => (status.textContent = ""), 2500); };
-    const fallback = () => { out.value = text; out.focus(); out.select(); status.textContent = "Selecionei o texto. Use Cmd+C para copiar."; };
+    const fallback = () => { out.value = text; out.focus(); out.select(); status.textContent = "The text is selected. Press Cmd+C to copy."; };
     try {
       navigator.clipboard.writeText(text).then(() => { done(); if (out.value !== text) setTimeout(() => (out.value = settingsText()), 2500); }, fallback);
     } catch (e) { fallback(); }
   }
-  $("#copy-settings").addEventListener("click", () => copy(settingsText(), "Copiado. Cole no settings.json."));
-  $("#copy-list").addEventListener("click", () => copy(listText(), "Lista copiada. Cole aqui na conversa."));
+  $("#copy-settings").addEventListener("click", () => copy(settingsText(), "Copied. Paste it into settings.json."));
+  $("#copy-list").addEventListener("click", () => copy(listText(), "List copied."));
 
   syncGlobals();
   render();

@@ -1,3 +1,4 @@
+"""Print the WCAG 2 contrast of the theme colors. Usage: python3 tools/contrast.py themes/raven-sb-color-theme.json"""
 import json, sys
 t = json.load(open(sys.argv[1]))
 def lum(h):
@@ -11,9 +12,9 @@ seen = {}
 for tc in t['tokenColors']:
     fg = tc['settings'].get('foreground')
     if fg: seen.setdefault(fg, tc['name'])
-print(f"Fundo do editor {bg}")
+print(f"Editor background {bg}")
 for fg,name in seen.items():
-    r=cr(fg,bg); print(f"{fg}  {r:5.2f}:1  {'ok AA' if r>=4.5 else 'abaixo de 4,5'}  {name}")
+    r=cr(fg,bg); print(f"{fg}  {r:5.2f}:1  {'AA ok' if r>=4.5 else 'below 4.5'}  {name}")
 pairs=[('sideBar.foreground','sideBar.background'),('statusBar.foreground','statusBar.background'),('tab.inactiveForeground','tab.inactiveBackground'),('editorLineNumber.foreground','editor.background'),('button.foreground','button.background'),('badge.foreground','badge.background'),('terminal.foreground','terminal.background')]
 print("\nInterface")
 for f,b in pairs:

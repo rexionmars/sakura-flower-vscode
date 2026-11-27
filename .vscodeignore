@@ -2,6 +2,6 @@
 .temp/**
 samples/**
 **/*.vsix
-ferramentas/**
+tools/**
 .gitignore
-imagens/*.svg
+images/*.svg
