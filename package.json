@@ -3,7 +3,7 @@
   "displayName": "Sakura Flower",
   "description": "A neutral dark theme with pink, purple, coral, blue and cyan accents.",
   "version": "0.7.3",
-  "publisher": "fox",
+  "publisher": "rexionmars",
   "icon": "images/icon.png",
   "engines": {
     "vscode": "^1.70.0"
