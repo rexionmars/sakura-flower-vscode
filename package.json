@@ -1,7 +1,7 @@
 {
-  "name": "raven-sb-theme",
-  "displayName": "Raven SB",
-  "description": "A neutral dark theme with pink, purple, coral, blue and cyan accents. Inspired by Raven.",
+  "name": "sakura-flower-theme",
+  "displayName": "Sakura Flower",
+  "description": "A neutral dark theme with pink, purple, coral, blue and cyan accents.",
   "version": "0.7.3",
   "publisher": "fox",
   "icon": "images/icon.png",
@@ -14,16 +14,16 @@
   "keywords": [
     "theme",
     "dark",
-    "raven",
-    "pink",
-    "sakura"
+    "sakura",
+    "flower",
+    "pink"
   ],
   "contributes": {
     "themes": [
       {
-        "label": "Raven SB",
+        "label": "Sakura Flower",
         "uiTheme": "vs-dark",
-        "path": "./themes/raven-sb-color-theme.json"
+        "path": "./themes/sakura-flower-color-theme.json"
       }
     ]
   }

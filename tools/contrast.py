@@ -1,4 +1,4 @@
-"""Print the WCAG 2 contrast of the theme colors. Usage: python3 tools/contrast.py themes/raven-sb-color-theme.json"""
+"""Print the WCAG 2 contrast of the theme colors. Usage: python3 tools/contrast.py themes/sakura-flower-color-theme.json"""
 import json, sys
 t = json.load(open(sys.argv[1]))
 def lum(h):

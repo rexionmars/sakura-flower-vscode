@@ -1,4 +1,4 @@
-<title>Raven SB Lab</title>
+<title>Sakura Flower Lab</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -184,7 +184,7 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
 <main class="wrap">
   <header>
     <div>
-      <h1>Raven SB Lab</h1>
+      <h1>Sakura Flower Lab</h1>
       <p>Change the colors and watch the code update right away. When you like the result, copy the snippet at the bottom of the panel into settings.json to try it in VS Code, or copy the list of changes to apply them to the theme.</p>
     </div>
     <span class="count" id="count" aria-live="polite">Same as 0.5.0</span>
@@ -255,7 +255,7 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
         <ol class="steps">
           <li>In VS Code, press <kbd>Cmd+Shift+P</kbd> and run <b>Preferences: Open User Settings (JSON)</b>.</li>
           <li>Paste the snippet inside the braces, separated from the previous entry by a comma.</li>
-          <li>Save. The colors only change while the Raven SB theme is active.</li>
+          <li>Save. The colors only change while the Sakura Flower theme is active.</li>
           <li>To make them part of the theme, copy the list of changes and apply it to the theme file.</li>
         </ol>
         <textarea id="out" readonly aria-label="Snippet for settings.json"></textarea>
@@ -366,7 +366,7 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
 <script>
 (() => {
   const $ = (s) => document.querySelector(s);
-  const KEY = "raven-sb-lab-v1";
+  const KEY = "sakura-flower-lab-v1";
 
   const DEF = {
     kw: "#FE6B93", fn: "#53DE73", str: "#D09DFE", re: "#E3C2FE", n: "#FE7460", ty: "#F0C04E", pr: "#DF90AA",
@@ -638,9 +638,9 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
       sem.comment = { foreground: c, italic: S.g.italic };
     }
     if (S.g.unused !== GDEF.unused) wb["editorUnnecessaryCode.opacity"] = "#000000" + Math.round((S.g.unused / 100) * 255).toString(16).padStart(2, "0").toUpperCase();
-    if (Object.keys(wb).length) o["workbench.colorCustomizations"] = { "[Raven SB]": wb };
-    if (tm.length) o["editor.tokenColorCustomizations"] = { "[Raven SB]": { textMateRules: tm } };
-    if (Object.keys(sem).length) o["editor.semanticTokenColorCustomizations"] = { "[Raven SB]": { enabled: true, rules: sem } };
+    if (Object.keys(wb).length) o["workbench.colorCustomizations"] = { "[Sakura Flower]": wb };
+    if (tm.length) o["editor.tokenColorCustomizations"] = { "[Sakura Flower]": { textMateRules: tm } };
+    if (Object.keys(sem).length) o["editor.semanticTokenColorCustomizations"] = { "[Sakura Flower]": { enabled: true, rules: sem } };
     if (S.g.font !== GDEF.font) o["editor.fontFamily"] = `'${S.g.font}', Menlo, monospace`;
     if (S.g.fs !== GDEF.fs) o["editor.fontSize"] = S.g.fs;
     if (S.g.lh !== GDEF.lh) o["editor.lineHeight"] = S.g.lh / 10;
@@ -651,7 +651,7 @@ kbd { font: 11.5px var(--mono); background: var(--raise); border: 1px solid var(
     return lines.join("\n");
   }
   function listText() {
-    const ch = changes(), out = ["Raven SB: changes from 0.5.0"];
+    const ch = changes(), out = ["Sakura Flower: changes from 0.5.0"];
     if (globalsOn()) out.push(`Global adjustments: saturation ${S.g.sat}%, lightness ${S.g.dl > 0 ? "+" : ""}${fmt(S.g.dl / 100)}`);
     for (const { r, from, to } of ch) out.push(`${r.name}: ${from} → ${to} (contrast ${fmt(contrastFor(r.id))}:1)`);
     if (S.g.italic !== GDEF.italic) out.push(`Italic comments: ${S.g.italic ? "yes" : "no"}`);

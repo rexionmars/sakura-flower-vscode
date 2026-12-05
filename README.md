@@ -1,6 +1,12 @@
-# Raven SB
+# Sakura Flower
 
-A dark theme for VS Code, fan-made and inspired by Raven from Stellar Blade. The base is a neutral gray, with pink, purple, coral, blue, cyan, teal and orange accents. This is not an official product and is not affiliated with Shift Up or Sony Interactive Entertainment.
+A dark theme for VS Code. The base is a neutral gray, with pink, purple, coral, blue, cyan, teal and orange accents.
+
+## Screenshots
+
+![Sakura Flower applied to Python code](docs/img/python.png)
+
+![Sakura Flower applied to TypeScript code](docs/img/typescript.png)
 
 ## Icon
 
@@ -66,7 +72,7 @@ Outside the theme, the American Academy of Ophthalmology recommends the 20-20-20
 
 ## Comparison with Dark 2026 (VS Code 1.148 default)
 
-| | Dark 2026 | Raven SB |
+| | Dark 2026 | Sakura Flower |
 |---|---|---|
 | Editor background | `#121314` | `#1F1F1E` |
 | Main text | `#BBBEBF`, 9.95:1 | `#CCCBC4`, 10.14:1 |
@@ -78,19 +84,19 @@ Outside the theme, the American Academy of Ophthalmology recommends the 20-20-20
 
 1. Open this folder in VS Code.
 2. Press F5. A new window opens with the theme loaded and the `samples/` folder.
-3. In the new window, press `Cmd+K Cmd+T` and choose **Raven SB**.
+3. In the new window, press `Cmd+K Cmd+T` and choose **Sakura Flower**.
 
-After editing `themes/raven-sb-color-theme.json`, reload the test window with `Cmd+R`.
+After editing `themes/sakura-flower-color-theme.json`, reload the test window with `Cmd+R`.
 
 To check the contrast of the code colors:
 
 ```sh
-python3 tools/contrast.py themes/raven-sb-color-theme.json
+python3 tools/contrast.py themes/sakura-flower-color-theme.json
 ```
 
 ## Install
 
 ```sh
-npx @vscode/vsce package
-code --install-extension raven-sb-theme-0.7.3.vsix
+npx @vscode/vsce package --no-rewrite-relative-links
+code --install-extension sakura-flower-theme-0.7.3.vsix
 ```
